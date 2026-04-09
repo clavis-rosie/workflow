@@ -1,0 +1,546 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.sf{font-family:var(--font-sans);background:var(--color-background-tertiary);min-height:100vh}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:15px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:7px}
+.logo-dot{width:9px;height:9px;border-radius:50%;background:#1D9E75;flex-shrink:0}
+.topbar-meta{font-size:11px;color:var(--color-text-secondary)}
+.eff-bar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:6px 14px;display:flex;gap:20px;align-items:center}
+.eff-item{display:flex;align-items:center;gap:6px}
+.eff-lbl{font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em}
+.eff-num{font-size:14px;font-weight:500;color:#0F6E56}
+.urgency{background:#FCEBEB;border:0.5px solid #F09595;border-radius:8px;margin:8px 10px 0;padding:8px 12px;font-size:12px;font-weight:500;color:#A32D2D;display:flex;align-items:center;gap:8px}
+.urgency.hide{display:none}
+.u-dot{width:8px;height:8px;border-radius:50%;background:#E24B4A;flex-shrink:0}
+.cols{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;padding:8px 10px}
+.panel{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;display:flex;flex-direction:column}
+.ph{padding:9px 12px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between}
+.ph-left{display:flex;align-items:center;gap:7px}
+.ptitle{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.badge{font-size:10px;padding:2px 7px;border-radius:10px}
+.b-blue{background:#E6F1FB;color:#185FA5}
+.b-teal{background:#E1F5EE;color:#0F6E56}
+.b-purple{background:#EEEDFE;color:#534AB7}
+.b-green{background:#EAF3DE;color:#3B6D11}
+.pb{padding:10px 12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:680px}
+.slbl{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.sec{display:flex;flex-direction:column;gap:3px}
+.divider{height:0.5px;background:var(--color-border-tertiary)}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em}
+.fg input,.fg select,.fg textarea{font-size:12px;padding:5px 7px;border:0.5px solid var(--color-border-secondary);border-radius:7px;background:var(--color-background-primary);color:var(--color-text-primary);width:100%}
+.fg textarea{resize:none;height:48px}
+.fg input.verified{border-color:#1D9E75;background:#E1F5EE}
+.fg input.edited{border-color:#EF9F27;background:#FAEEDA}
+.bg-card{background:var(--color-background-secondary);border-radius:7px;padding:7px 9px;font-size:11px}
+.bg-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.bg-row:last-child{border-bottom:none}
+.bg-val{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px}
+.tlow{background:#FCEBEB;color:#A32D2D}
+.tnorm{background:#EAF3DE;color:#3B6D11}
+.thigh{background:#FAEEDA;color:#854F0B}
+.chip{display:inline-block;font-size:10px;padding:2px 7px;background:#FAEEDA;color:#854F0B;border-radius:9px;margin:2px 2px 0 0}
+.sdoh-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--color-text-secondary);padding:3px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sdoh-row:last-child{border-bottom:none}
+.dot6{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dw{background:#EF9F27}.dok{background:#639922}.derr{background:#E24B4A}
+.chk-row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--color-text-primary);padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.chk-row:last-child{border-bottom:none}
+.chk-row input[type=checkbox]{accent-color:#1D9E75;width:13px;height:13px}
+.verify-btn{font-size:11px;padding:5px 10px;border-radius:7px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer;font-weight:500;white-space:nowrap}
+.verify-btn.done{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.note-out{background:var(--color-background-secondary);border-radius:7px;padding:9px;font-size:11px;line-height:1.75;color:var(--color-text-primary);min-height:80px}
+.note-out .empty{color:var(--color-text-tertiary);font-style:italic}
+.note-out b{font-weight:500}
+.med-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.med-row:last-child{border-bottom:none}
+.med-nm{font-weight:500;color:var(--color-text-primary)}
+.med-ds{color:var(--color-text-secondary);font-size:10px}
+.bill-box{background:var(--color-background-secondary);border-radius:7px;padding:9px}
+.bill-code{font-size:18px;font-weight:500;color:#185FA5}
+.bill-desc{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.bill-why{font-size:10px;background:#E6F1FB;color:#0C447C;padding:3px 7px;border-radius:5px;margin-top:5px;display:none}
+.out-section{display:flex;flex-direction:column;gap:5px}
+.out-verified-row{display:flex;align-items:center;gap:5px;font-size:10px;color:#085041;padding:2px 0}
+.out-verified-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;flex-shrink:0}
+.export-btn{margin:10px 12px 12px;padding:8px;font-size:12px;font-weight:500;background:#1D9E75;color:#fff;border:none;border-radius:8px;cursor:pointer}
+.export-btn:hover{opacity:.9}
+.sync-ok{display:none;margin:0 12px 10px;background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:7px;padding:8px 10px;font-size:11px;color:#085041;text-align:center}
+.sync-ok.show{display:block}
+.status-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.patient-edit-btn{font-size:10px;padding:3px 8px;border-radius:6px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);cursor:pointer}
+.patient-edit-btn.active{background:#FAEEDA;color:#854F0B;border-color:#EF9F27}
+.inline-edit{display:none;margin-top:5px}
+.inline-edit.show{display:block}
+.inline-edit input{font-size:11px;padding:4px 7px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:var(--color-background-primary);color:var(--color-text-primary);width:80px}
+.verified-stamp{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#E1F5EE;color:#085041;padding:2px 7px;border-radius:8px}
+.unverified-stamp{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#F1EFE8;color:#5F5E5A;padding:2px 7px;border-radius:8px}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">SmartFlow diabetes management dashboard with patient input, provider intake, and auto-populated output panels</h2>
+
+<div class="sf">
+  <div class="topbar">
+    <div class="logo"><div class="logo-dot"></div>SmartFlow <span style="font-size:10px;color:var(--color-text-secondary);font-weight:400;margin-left:2px">Diabetes Care Optimizer · Massachusetts CHC</span></div>
+    <div class="topbar-meta">Patient: Maria Santos · DOB 03/14/1962 · MRN 00847293 · 04/08/2026</div>
+  </div>
+
+  <div class="eff-bar">
+    <div class="eff-item"><span class="eff-lbl">Time saved</span><span class="eff-num" id="ts">0s</span></div>
+    <div class="eff-item"><span class="eff-lbl">Clicks reduced</span><span class="eff-num" id="cs">0</span></div>
+    <div class="eff-item"><span class="eff-lbl">Fields auto-filled</span><span class="eff-num" id="fa">0</span></div>
+    <div style="margin-left:auto;font-size:10px;color:var(--color-text-secondary)">Patient verified: <span id="pv-count" style="color:#0F6E56;font-weight:500">0/5</span> &nbsp;|&nbsp; Provider verified: <span id="prv-count" style="color:#185FA5;font-weight:500">0/4</span></div>
+  </div>
+
+  <div id="urgency" class="urgency hide">
+    <div class="u-dot"></div>
+    <span>High Urgency: Hypoglycemia Risk — blood glucose below 70 mg/dL detected. Immediate clinical review required.</span>
+  </div>
+
+  <div class="cols">
+
+    <!-- LEFT: Patient Input -->
+    <div class="panel">
+      <div class="ph">
+        <div class="ph-left"><span class="ptitle">Patient Input</span><span class="badge b-blue">Pre-visit · editable</span></div>
+        <button class="verify-btn" id="p-verify-all" onclick="verifyAllPatient()">Verify all</button>
+      </div>
+      <div class="pb">
+
+        <div class="sec">
+          <div class="status-row">
+            <div class="slbl">Blood glucose log</div>
+            <button class="patient-edit-btn" id="bg-edit-btn" onclick="toggleEdit('bg-edit-area','bg-edit-btn')">Edit</button>
+          </div>
+          <div class="bg-card">
+            <div class="bg-row">
+              <span style="font-size:10px;color:var(--color-text-secondary)">Today AM</span>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="bg-val" id="bg-today-disp">68</span><span style="font-size:10px;color:var(--color-text-secondary)">mg/dL</span>
+                <span class="tag tlow" id="bg-today-tag">Low</span>
+              </div>
+            </div>
+            <div class="bg-row"><span style="font-size:10px;color:var(--color-text-secondary)">Yesterday PM</span><span><span class="bg-val">142</span><span style="font-size:10px;color:var(--color-text-secondary);margin-left:3px">mg/dL</span> <span class="tag tnorm">In range</span></span></div>
+            <div class="bg-row"><span style="font-size:10px;color:var(--color-text-secondary)">3 days ago</span><span><span class="bg-val">188</span><span style="font-size:10px;color:var(--color-text-secondary);margin-left:3px">mg/dL</span> <span class="tag thigh">Elevated</span></span></div>
+            <div class="bg-row"><span style="font-size:10px;color:var(--color-text-secondary)">5 days ago</span><span><span class="bg-val">61</span><span style="font-size:10px;color:var(--color-text-secondary);margin-left:3px">mg/dL</span> <span class="tag tlow">Low</span></span></div>
+          </div>
+          <div class="inline-edit" id="bg-edit-area">
+            <div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:4px">Edit today AM glucose (mg/dL):</div>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="number" id="bg-edit-val" value="68" oninput="updateBG(this.value)" style="width:80px" />
+              <button class="verify-btn" id="bg-verify-btn" onclick="verifyItem('bg','bg-verify-btn')">Verify</button>
+            </div>
+          </div>
+          <div id="bg-vstamp"><span class="unverified-stamp">Pending review</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="status-row">
+            <div class="slbl">Reported symptoms</div>
+            <button class="verify-btn" id="sym-verify-btn" onclick="verifyItem('sym','sym-verify-btn')">Verify</button>
+          </div>
+          <div>
+            <span class="chip">Night sweats</span><span class="chip">Shakiness (AM)</span><span class="chip">Fatigue</span><span class="chip">Blurred vision ×2</span>
+          </div>
+          <div id="sym-vstamp"><span class="unverified-stamp">Pending review</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="status-row">
+            <div class="slbl">SDOH screening</div>
+            <button class="verify-btn" id="sdoh-verify-btn" onclick="verifyItem('sdoh','sdoh-verify-btn')">Verify</button>
+          </div>
+          <div class="sdoh-row"><div class="dot6 dw"></div>Food access: "Sometimes skip meals, cost"</div>
+          <div class="sdoh-row"><div class="dot6 dok"></div>Housing: Stable</div>
+          <div class="sdoh-row"><div class="dot6 derr"></div>Medication cost concern: Yes</div>
+          <div class="sdoh-row"><div class="dot6 dok"></div>Transportation: Has own car</div>
+          <div class="sdoh-row"><div class="dot6 dw"></div>Social support: Lives alone</div>
+          <div id="sdoh-vstamp"><span class="unverified-stamp">Pending review</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="status-row">
+            <div class="slbl">Medication adherence</div>
+            <button class="patient-edit-btn" id="adh-edit-btn" onclick="toggleEdit('adh-edit-area','adh-edit-btn')">Edit</button>
+          </div>
+          <div style="font-size:11px;color:var(--color-text-secondary)" id="adh-disp">Metformin: Mostly compliant &nbsp;|&nbsp; Insulin: Occasionally missed</div>
+          <div class="inline-edit" id="adh-edit-area">
+            <input type="text" id="adh-val" value="Metformin: Mostly compliant | Insulin: Occasionally missed" oninput="updateAdh(this.value)" style="font-size:11px;width:100%;margin-top:4px" />
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+            <div></div>
+            <button class="verify-btn" id="adh-verify-btn" onclick="verifyItem('adh','adh-verify-btn')">Verify</button>
+          </div>
+          <div id="adh-vstamp"><span class="unverified-stamp">Pending review</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="status-row">
+            <div class="slbl">Lifestyle &amp; barriers</div>
+            <button class="verify-btn" id="life-verify-btn" onclick="verifyItem('life','life-verify-btn')">Verify</button>
+          </div>
+          <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.6">Diet: Skips meals occasionally · Exercise: Light walking · Sleep: 5–6 hrs · No smoking · No alcohol · Recent weight: –3 lbs</div>
+          <div id="life-vstamp"><span class="unverified-stamp">Pending review</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CENTER: Provider Intake -->
+    <div class="panel">
+      <div class="ph">
+        <div class="ph-left"><span class="ptitle">Provider Intake</span><span class="badge b-teal">Live entry</span></div>
+        <button class="verify-btn" id="pr-verify-all" onclick="verifyAllProvider()">Verify &amp; sign</button>
+      </div>
+      <div class="pb">
+
+        <div class="sec">
+          <div class="slbl">Glucose &amp; labs</div>
+          <div class="fg">
+            <label>Fasting glucose (mg/dL)</label>
+            <input type="number" id="pr-bg" placeholder="e.g. 68" value="68" oninput="handlePR()" />
+          </div>
+          <div class="fg">
+            <label>HbA1c (%)</label>
+            <input type="number" id="pr-a1c" placeholder="e.g. 7.8" step="0.1" oninput="handlePR()" />
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:2px">
+            <button class="verify-btn" id="labs-verify-btn" onclick="verifyProvider('labs','labs-verify-btn')">Verify labs</button>
+          </div>
+          <div id="labs-vstamp"><span class="unverified-stamp">Awaiting verification</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="slbl">Insulin adjustment</div>
+          <div class="fg">
+            <label>Basal insulin (units)</label>
+            <input type="number" id="pr-basal" placeholder="e.g. 20" oninput="handlePR()" />
+          </div>
+          <div class="fg">
+            <label>Bolus insulin (units/meal)</label>
+            <input type="number" id="pr-bolus" placeholder="e.g. 6" oninput="handlePR()" />
+          </div>
+          <div class="fg">
+            <label>Other medication</label>
+            <input type="text" id="pr-med" placeholder="e.g. Metformin 1000mg BID" oninput="handlePR()" />
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:2px">
+            <button class="verify-btn" id="meds-verify-btn" onclick="verifyProvider('meds','meds-verify-btn')">Verify meds</button>
+          </div>
+          <div id="meds-vstamp"><span class="unverified-stamp">Awaiting verification</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="slbl">Counseling provided</div>
+          <div class="chk-row"><input type="checkbox" id="c1" onchange="handlePR()"> Nutrition counseling (≥10 min)</div>
+          <div class="chk-row"><input type="checkbox" id="c2" onchange="handlePR()"> Self-monitoring training</div>
+          <div class="chk-row"><input type="checkbox" id="c3" onchange="handlePR()"> SDOH addressed / referral placed</div>
+          <div class="chk-row"><input type="checkbox" id="c4" onchange="handlePR()"> Foot exam performed</div>
+          <div class="chk-row"><input type="checkbox" id="c5" onchange="handlePR()"> Eye exam referral ordered</div>
+          <div style="display:flex;justify-content:flex-end;margin-top:2px">
+            <button class="verify-btn" id="coun-verify-btn" onclick="verifyProvider('coun','coun-verify-btn')">Verify counseling</button>
+          </div>
+          <div id="coun-vstamp"><span class="unverified-stamp">Awaiting verification</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="sec">
+          <div class="slbl">Clinical notes</div>
+          <div class="fg">
+            <textarea id="pr-notes" placeholder="Additional clinical observations..." oninput="handlePR()"></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:2px">
+            <button class="verify-btn" id="notes-verify-btn" onclick="verifyProvider('notes','notes-verify-btn')">Verify notes</button>
+          </div>
+          <div id="notes-vstamp"><span class="unverified-stamp">Awaiting verification</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT: Auto-Populated Output -->
+    <div class="panel">
+      <div class="ph">
+        <div class="ph-left"><span class="ptitle">Auto-populated output</span><span class="badge b-purple">Verified data only</span></div>
+        <span id="out-status" class="unverified-stamp">Waiting for verification</span>
+      </div>
+      <div class="pb">
+
+        <div class="out-section">
+          <div class="slbl">Verified sources</div>
+          <div id="verified-sources" style="display:flex;flex-direction:column;gap:2px;min-height:20px">
+            <div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">No items verified yet</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="out-section">
+          <div class="slbl">Progress note</div>
+          <div class="note-out" id="progress-note"><span class="empty">Verified data will appear here automatically.</span></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="out-section">
+          <div class="slbl">Medication list</div>
+          <div id="med-list"><div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">Awaiting verified medication data.</div></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="out-section">
+          <div class="slbl">Billing codes</div>
+          <div class="bill-box">
+            <div class="bill-code" id="bill-code">--</div>
+            <div class="bill-desc" id="bill-desc">Populate and verify provider intake to auto-select CPT code.</div>
+            <div class="bill-why" id="bill-why"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="out-section">
+          <div class="slbl">Quality &amp; follow-up reminders</div>
+          <div id="qrem" style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">Reminders will populate after verification.</div>
+        </div>
+
+      </div>
+      <div id="sync-ok" class="sync-ok">EHR sync complete — all verified fields transmitted to Epic successfully.</div>
+      <button class="export-btn" onclick="doExport()">Export to EHR</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var S={bg:'68',bgVerified:false,symVerified:false,sdohVerified:false,adhVerified:false,lifeVerified:false,labsVerified:false,medsVerified:false,counVerified:false,notesVerified:false};
+var tSaved=0,cSaved=0,fAuto=0;
+function addEff(t,c,f){tSaved+=t;cSaved+=c;fAuto+=f;document.getElementById('ts').textContent=tSaved+'s';document.getElementById('cs').textContent=cSaved;document.getElementById('fa').textContent=fAuto;}
+function updateCounts(){
+  var pv=[S.bgVerified,S.symVerified,S.sdohVerified,S.adhVerified,S.lifeVerified].filter(Boolean).length;
+  var prv=[S.labsVerified,S.medsVerified,S.counVerified,S.notesVerified].filter(Boolean).length;
+  document.getElementById('pv-count').textContent=pv+'/5';
+  document.getElementById('prv-count').textContent=prv+'/4';
+}
+function stampEl(id,verified){
+  var el=document.getElementById(id);
+  if(!el)return;
+  if(verified){el.innerHTML='<span class="verified-stamp"><span style="width:6px;height:6px;border-radius:50%;background:#1D9E75;display:inline-block"></span>Verified</span>';}
+  else{el.innerHTML='<span class="unverified-stamp">Pending review</span>';}
+}
+function toggleEdit(areaId,btnId){
+  var area=document.getElementById(areaId);
+  var btn=document.getElementById(btnId);
+  var open=area.classList.contains('show');
+  area.classList.toggle('show',!open);
+  btn.classList.toggle('active',!open);
+  btn.textContent=open?'Edit':'Done';
+}
+function updateBG(v){
+  S.bg=v;
+  var n=parseFloat(v);
+  document.getElementById('bg-today-disp').textContent=v||'--';
+  var tag=document.getElementById('bg-today-tag');
+  if(v!=''){
+    if(n<70){tag.className='tag tlow';tag.textContent='Low';}
+    else if(n<=180){tag.className='tag tnorm';tag.textContent='In range';}
+    else{tag.className='tag thigh';tag.textContent='Elevated';}
+  }
+  S.bgVerified=false;
+  stampEl('bg-vstamp',false);
+  updateUrgency(n);
+  updateCounts();
+  renderOutput();
+}
+function updateAdh(v){document.getElementById('adh-disp').textContent=v;S.adhVerified=false;stampEl('adh-vstamp',false);updateCounts();}
+function updateUrgency(n){
+  var u=document.getElementById('urgency');
+  var bgInput=document.getElementById('pr-bg');
+  var prBG=parseFloat(bgInput?bgInput.value:'');
+  var show=(n<70&&!isNaN(n))||(prBG<70&&!isNaN(prBG));
+  u.classList.toggle('hide',!show);
+}
+function verifyItem(key,btnId){
+  S[key+'Verified']=true;
+  var btn=document.getElementById(btnId);
+  if(btn){btn.textContent='Verified';btn.classList.add('done');}
+  stampEl(key+'-vstamp',true);
+  addEff(20,3,1);
+  updateCounts();
+  renderOutput();
+}
+function verifyProvider(key,btnId){
+  S[key+'Verified']=true;
+  var btn=document.getElementById(btnId);
+  if(btn){btn.textContent='Verified';btn.classList.add('done');}
+  stampEl(key+'-vstamp',true);
+  addEff(25,3,2);
+  updateCounts();
+  renderOutput();
+}
+function verifyAllPatient(){
+  ['bg','sym','sdoh','adh','life'].forEach(function(k){
+    S[k+'Verified']=true;
+    var b=document.getElementById(k+'-verify-btn');
+    if(b){b.textContent='Verified';b.classList.add('done');}
+    stampEl(k+'-vstamp',true);
+  });
+  var ab=document.getElementById('p-verify-all');
+  if(ab){ab.textContent='All verified';ab.classList.add('done');}
+  addEff(80,10,5);
+  updateCounts();
+  renderOutput();
+}
+function verifyAllProvider(){
+  ['labs','meds','coun','notes'].forEach(function(k){
+    S[k+'Verified']=true;
+    var b=document.getElementById(k+'-verify-btn');
+    if(b){b.textContent='Verified';b.classList.add('done');}
+    stampEl(k+'-vstamp',true);
+  });
+  var ab=document.getElementById('pr-verify-all');
+  if(ab){ab.textContent='Signed';ab.classList.add('done');}
+  addEff(80,10,5);
+  updateCounts();
+  renderOutput();
+}
+function handlePR(){
+  var bg=parseFloat(document.getElementById('pr-bg').value||'');
+  if(!isNaN(bg)){updateUrgency(bg);}
+  renderOutput();
+}
+function renderOutput(){
+  renderSources();
+  renderNote();
+  renderMeds();
+  renderBilling();
+  renderQuality();
+  var total=[S.bgVerified,S.symVerified,S.sdohVerified,S.adhVerified,S.lifeVerified,S.labsVerified,S.medsVerified,S.counVerified,S.notesVerified].filter(Boolean).length;
+  var os=document.getElementById('out-status');
+  if(total===0){os.className='unverified-stamp';os.textContent='Waiting for verification';}
+  else if(total<9){os.className='badge b-teal';os.textContent=total+'/9 verified';}
+  else{os.className='verified-stamp';os.innerHTML='<span style="width:6px;height:6px;border-radius:50%;background:#1D9E75;display:inline-block"></span>All verified';}
+}
+function renderSources(){
+  var el=document.getElementById('verified-sources');
+  var rows=[];
+  if(S.bgVerified)rows.push('Blood glucose log');
+  if(S.symVerified)rows.push('Reported symptoms');
+  if(S.sdohVerified)rows.push('SDOH screening');
+  if(S.adhVerified)rows.push('Medication adherence');
+  if(S.lifeVerified)rows.push('Lifestyle & barriers');
+  if(S.labsVerified)rows.push('Provider labs (BG/HbA1c)');
+  if(S.medsVerified)rows.push('Medication adjustments');
+  if(S.counVerified)rows.push('Counseling services');
+  if(S.notesVerified)rows.push('Clinical notes');
+  if(rows.length===0){el.innerHTML='<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">No items verified yet</div>';return;}
+  el.innerHTML=rows.map(function(r){return '<div class="out-verified-row"><div class="out-verified-dot"></div>'+r+'</div>';}).join('');
+}
+function renderNote(){
+  var el=document.getElementById('progress-note');
+  var parts=[];
+  var bgV=document.getElementById('pr-bg').value;
+  var a1cV=document.getElementById('pr-a1c').value;
+  var basal=document.getElementById('pr-basal').value;
+  var bolus=document.getElementById('pr-bolus').value;
+  var medO=document.getElementById('pr-med').value;
+  var notes=document.getElementById('pr-notes').value;
+  var c1=document.getElementById('c1').checked,c2=document.getElementById('c2').checked,c3=document.getElementById('c3').checked,c4=document.getElementById('c4').checked,c5=document.getElementById('c5').checked;
+  if(S.labsVerified&&bgV!=''){
+    var n=parseFloat(bgV);
+    parts.push('<b>Glucose:</b> Fasting BG '+bgV+' mg/dL — '+(n<70?'hypoglycemia confirmed, clinical review initiated':n<=180?'within target range':'elevated, adjustment indicated')+'.');
+  }
+  if(S.labsVerified&&a1cV!=''){
+    var a=parseFloat(a1cV);
+    parts.push('<b>HbA1c:</b> '+a1cV+'% — '+(a<7?'at goal':a<8?'near goal, optimization ongoing':'above goal, intensification discussed')+'.');
+  }
+  if(S.medsVerified&&(basal!=''||bolus!='')){
+    var ins=[];
+    if(basal!='')ins.push('basal adjusted to '+basal+' units QHS');
+    if(bolus!='')ins.push('bolus adjusted to '+bolus+' units TID w/ meals');
+    parts.push('<b>Insulin:</b> '+ins.join('; ')+'.');
+  }
+  if(S.medsVerified&&medO!=''){parts.push('<b>Medications:</b> '+medO+'.');}
+  if(S.sdohVerified){parts.push('<b>SDOH:</b> Food insecurity noted. Medication cost barrier identified. Community referral considered.');}
+  if(S.symVerified){parts.push('<b>Symptoms:</b> Patient reports night sweats, AM shakiness, fatigue, and blurred vision ×2. Consistent with hypoglycemia episodes.');}
+  if(S.adhVerified){parts.push('<b>Adherence:</b> '+document.getElementById('adh-disp').textContent);}
+  if(S.counVerified){
+    var sv=[];
+    if(c1)sv.push('nutrition counseling');if(c2)sv.push('self-monitoring education');if(c3)sv.push('SDOH referral');if(c4)sv.push('foot exam');if(c5)sv.push('ophthalmology referral');
+    if(sv.length)parts.push('<b>Counseling:</b> '+sv.join(', ')+'.');
+  }
+  if(S.notesVerified&&notes!=''){parts.push('<b>Notes:</b> '+notes);}
+  if(parts.length===0){el.innerHTML='<span class="empty">Verified data will appear here automatically.</span>';return;}
+  el.innerHTML='<div style="font-size:10px;color:var(--color-text-secondary);margin-bottom:5px">04/08/2026 · Dr. Chen · CHC Boston</div>'+parts.join(' ');
+}
+function renderMeds(){
+  var el=document.getElementById('med-list');
+  if(!S.medsVerified){el.innerHTML='<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">Awaiting verified medication data.</div>';return;}
+  var rows=[['Metformin 500mg','Continued · BID w/ food']];
+  var basal=document.getElementById('pr-basal').value;
+  var bolus=document.getElementById('pr-bolus').value;
+  var medO=document.getElementById('pr-med').value;
+  if(basal!='')rows.unshift(['Insulin Glargine (Lantus)','Basal · '+basal+' units subcutaneous QHS']);
+  if(bolus!='')rows.splice(1,0,['Insulin Lispro (Humalog)','Bolus · '+bolus+' units subcutaneous TID w/ meals']);
+  if(medO!='')rows.push([medO,'As prescribed · see note']);
+  el.innerHTML=rows.map(function(r){return '<div class="med-row"><span class="med-nm">'+r[0]+'</span><span class="med-ds">'+r[1]+'</span></div>';}).join('');
+}
+function renderBilling(){
+  var cd=document.getElementById('bill-code'),dd=document.getElementById('bill-desc'),wd=document.getElementById('bill-why');
+  var c1=document.getElementById('c1').checked,c2=document.getElementById('c2').checked,c3=document.getElementById('c3').checked,c4=document.getElementById('c4').checked,c5=document.getElementById('c5').checked;
+  var checks=[c1,c2,c3,c4,c5].filter(Boolean).length;
+  var hasLabs=S.labsVerified&&(document.getElementById('pr-bg').value!=''||document.getElementById('pr-a1c').value!='');
+  var hasMeds=S.medsVerified&&(document.getElementById('pr-basal').value!=''||document.getElementById('pr-bolus').value!='');
+  var anyCoun=S.counVerified&&checks>0;
+  if(!hasLabs&&!hasMeds&&!anyCoun){cd.textContent='--';dd.textContent='Populate and verify provider intake to auto-select CPT code.';wd.style.display='none';return;}
+  var code='99213',desc='Office/outpatient visit, low-moderate complexity (15 min)',why='';
+  if(anyCoun&&checks>=3||((hasMeds||hasLabs)&&checks>=2)){
+    code='99214';desc='Office/outpatient visit, moderate complexity (25 min)';
+    why='3+ verified services + medication/lab data supports 99214.';
+  } else {
+    why='Add 2+ verified counseling services to upgrade to 99214.';
+  }
+  if(S.sdohVerified){code+=' + Z55–Z65';desc+=' · SDOH Z-codes';why+=' SDOH screening adds Z55–Z65 diagnosis codes.';}
+  if(hasMeds&&(document.getElementById('pr-basal').value!=''||document.getElementById('pr-bolus').value!='')){code+=', G0108';why+=' Diabetes self-management G0108 eligible.';}
+  cd.textContent=code;dd.textContent=desc;wd.textContent=why;wd.style.display='block';
+}
+function renderQuality(){
+  var el=document.getElementById('qrem');
+  var items=[];
+  if(S.labsVerified&&document.getElementById('pr-a1c').value==''){items.push('HbA1c not yet recorded — flag for lab order');}
+  if(S.counVerified&&!document.getElementById('c5').checked){items.push('Eye exam referral not yet ordered (HEDIS measure)');}
+  if(S.counVerified&&!document.getElementById('c4').checked){items.push('Annual foot exam pending');}
+  if(S.sdohVerified){items.push('SDOH referral: food program + medication assistance');}
+  if(S.labsVerified){items.push('Schedule follow-up BG check in 4–6 weeks');}
+  if(items.length===0){el.innerHTML='<div style="font-size:10px;color:var(--color-text-tertiary);font-style:italic">Reminders will populate after verification.</div>';return;}
+  el.innerHTML=items.map(function(r){return '<div class="out-verified-row" style="margin:2px 0"><div class="out-verified-dot" style="background:#378ADD"></div><span style="font-size:10px;color:var(--color-text-primary)">'+r+'</span></div>';}).join('');
+}
+function doExport(){
+  var btn=document.querySelector('.export-btn');
+  btn.textContent='Syncing with Epic...';btn.style.background='#185FA5';
+  setTimeout(function(){
+    btn.textContent='Sync complete';btn.style.background='#3B6D11';
+    document.getElementById('sync-ok').classList.add('show');
+    addEff(60,8,5);
+    setTimeout(function(){btn.textContent='Export to EHR';btn.style.background='#1D9E75';},4000);
+  },1200);
+}
+renderOutput();
+updateUrgency(68);
+</script>
